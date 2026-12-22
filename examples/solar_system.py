@@ -4,8 +4,6 @@ Units are AU / years / solar masses (so G = 4 pi^2).  Produces
 ``figures/solar_system.png`` and prints the energy drift over the run.
 """
 
-import numpy as np
-
 from _common import fig_path, use_style
 import matplotlib.pyplot as plt
 

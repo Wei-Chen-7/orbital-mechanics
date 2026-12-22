@@ -2,7 +2,7 @@
 
 Point masses under Newtonian gravity (with optional Plummer softening),
 advanced by a symplectic velocity-Verlet integrator.  The package is
-deliberely small; the interesting part is that every physics claim is backed by
+deliberately small; the interesting part is that every physics claim is backed by
 a test (energy/angular-momentum conservation, closed Kepler ellipses, Kepler's
 third law, and the figure-eight choreography).
 

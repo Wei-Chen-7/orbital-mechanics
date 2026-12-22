@@ -43,6 +43,30 @@ def test_force_error_bounded_and_grows_with_theta(dim):
     assert max_large > max_small
 
 
+@pytest.mark.parametrize("dim", [2, 3])
+def test_massless_bodies(dim):
+    """Test particles (m = 0) sharing a cell feel the force but exert none."""
+    pos, m = _random_cloud(60, seed=3, dim=dim)
+    m[::2] = 0.0
+    pos[2] = pos[0] + 1e-3  # two massless bodies deep in the same cell
+    direct = forces.accelerations(pos, m, softening=0.05)
+    bh = accelerations_bh(pos, m, softening=0.05, theta=0.0)
+    assert np.allclose(bh, direct, rtol=1e-10, atol=1e-10)
+
+
+def test_coincident_bodies_exert_no_force_on_each_other():
+    """Bodies at exactly the same point must not pick up a spurious
+    round-off-driven force, even without softening."""
+    pos = np.array([[0.1, 0.2], [0.1, 0.2], [0.1, 0.2], [1.0, 1.0]])
+    m = np.array([0.1, 0.3, 0.7, 1.0])
+    bh = accelerations_bh(pos, m, theta=0.0)
+    # Each of the three only feels the distant fourth body, and vice versa.
+    r = pos[3] - pos[0]
+    pull = r / np.linalg.norm(r) ** 3
+    assert np.allclose(bh[:3], pull * m[3], rtol=1e-12)
+    assert np.allclose(bh[3], -pull * m[:3].sum(), rtol=1e-12)
+
+
 def test_octree_rejects_other_dimensions():
     pos = np.zeros((5, 4))
     m = np.ones(5)

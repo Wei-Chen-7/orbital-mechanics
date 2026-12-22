@@ -5,7 +5,7 @@ It is *symplectic* and time-reversible, so for a bound orbit the energy error
 stays bounded and oscillatory forever instead of drifting.  RK4 is included
 only as a foil: it is more accurate per step but, being non-symplectic, it
 slowly bleeds energy on long runs.  ``examples/energy_comparison.py`` and
-``tests/test_energy_conservation.py`` make that contrast quantitative.
+``tests/test_integrators.py`` make that contrast quantitative.
 
 ``simulate`` returns a :class:`Trajectory` that recomputes invariants from the
 stored states on demand, so the diagnostics always reflect the actual sampled

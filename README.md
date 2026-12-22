@@ -49,7 +49,7 @@ for the same reason.
 
 ## What's validated
 
-Everything below has a corresponding test; `pytest` runs them all in ~15 s.
+Everything below has a corresponding test; `pytest` runs them all in ~10 s.
 
 ### Two-body Kepler orbit
 
@@ -104,9 +104,11 @@ where distant groups of bodies are replaced by their centre of mass when the
 cell subtends an angle below $\theta$. With $\theta = 0$ it reproduces the
 direct sum to machine precision (in both 2D and 3D); at a typical $\theta = 0.5$
 the per-body force error is ~1%, and the cost scales as $O(N\log N)$, overtaking
-the direct sum a couple of thousand bodies in. (The constant factor is larger in
-pure Python than a compiled code, so the 2D crossover sits around $N \approx
-2500$; the 3D octree carries more overhead per node.)
+the direct sum at a few hundred bodies in 2D and around a thousand in 3D, where
+each body interacts with more cells (the exact point depends on the machine).
+The tree is built and walked one level at a
+time with NumPy array operations rather than node by node in Python; for a
+handful of bodies that overhead dominates, so use the direct sum there.
 
 ![Barnes-Hut scaling](figures/barnes_hut_scaling.png)
 
@@ -194,13 +196,13 @@ figures/                generated figures
 This is a learning/portfolio project, not a research code. Notable limitations:
 
 - Both the direct solver and the Barnes–Hut tree work in 2D and 3D. The tree is
-  a pure-Python implementation, so its constant factor is large; it is meant to
-  demonstrate the $O(N\log N)$ scaling, not to compete with a compiled code.
+  written with NumPy array operations only; it is meant to demonstrate the
+  $O(N\log N)$ scaling, not to compete with a compiled code.
 - The integrator uses a fixed timestep. Symplectic integrators and naive
   adaptive timestepping don't mix (varying $\Delta t$ breaks the conservation
   property), so adaptivity is deliberately omitted.
 - No relativistic or non-gravitational physics; no collisions or mergers.
-- Performance is "fast enough for a few thousand bodies in pure Python," not
+- Performance is "fast enough for a few thousand bodies with plain NumPy," not
   competitive with compiled tree/PM codes.
 
 ## References

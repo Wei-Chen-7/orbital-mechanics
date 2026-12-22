@@ -4,8 +4,6 @@ Three equal masses chase each other around a single figure-eight curve.
 Produces ``figures/figure_eight.png`` and ``figures/figure_eight.gif``.
 """
 
-import numpy as np
-
 from _common import fig_path, use_style
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter

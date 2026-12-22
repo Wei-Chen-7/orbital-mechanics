@@ -1,7 +1,6 @@
 """Integrator properties: symplectic boundedness vs RK4 drift, order, reversibility."""
 
 import numpy as np
-import pytest
 
 from nbody import initial_conditions as ic, simulate, diagnostics as diag
 

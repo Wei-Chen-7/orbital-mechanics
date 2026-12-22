@@ -122,7 +122,6 @@ def solar_system(planets=("Mercury", "Venus", "Earth", "Mars", "Jupiter"), seed=
     velocities = np.array(velocities)
     masses = np.array(masses)
 
-    sys = System(positions, velocities, masses, G=G)
     # Remove net momentum by adjusting the Sun (the heavy body absorbs recoil).
     velocities[0] = -np.sum(masses[1:, None] * velocities[1:], axis=0) / masses[0]
     return System(positions, velocities, masses, G=G)
